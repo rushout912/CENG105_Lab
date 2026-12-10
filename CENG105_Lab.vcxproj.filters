@@ -36,6 +36,9 @@
     <ClCompile Include="Labs\Week09.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Labs\Week10.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Labs\Labs.h">

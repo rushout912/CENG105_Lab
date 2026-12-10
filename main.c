@@ -11,8 +11,9 @@ int main(void)
     printf("3) Lab #3: Identifiers, Two's Complement, printf/scanf\n");
     printf("4) Lab #4: printf/scanf, Arithmetic, if, while\n");
     printf("7) Lab #7: for, switch, do...while, break, continue\n");
-    printf("8) Lab #8: Functions, Prototypes, Scope, Math Library\n");
-	printf("9) Lab #9: Assignment#1: Recursion\n");
+    printf("8) Lab #8: Assignment #1: Recursion\n");
+    printf("9) Lab #9: Assignment #2: The Sieve of Eratosthenes\n");
+    printf("10) Lab #10: Assignment #3: Dice Simulation\n");
     printf("Week: ");
     scanf("%d%*c", &week);          /* %*c reads and drops the Enter key */
 
@@ -23,7 +24,8 @@ int main(void)
     case 4: runWeek04(); break;
     case 7: runWeek07(); break;
     case 8: runWeek08(); break;
-	case 9: runWeek09(); break;
+    case 9: runWeek09(); break;
+    case 10: runWeek10(); break;
     default: printf("No such week.\n");
     }
     return 0;

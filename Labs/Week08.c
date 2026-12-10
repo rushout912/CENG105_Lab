@@ -20,6 +20,71 @@ void f_c(float a);
 int sum_d(int n);
 void product_e(void);
 
+static double assignmentPower(double base, int exponent)
+{
+    if (exponent == 1) {
+        return base;
+    }
+
+    return base * assignmentPower(base, exponent - 1);
+}
+
+static void runAssignment1(void)
+{
+    double base = 0.0;
+    int exponent = 0;
+
+    printf("Enter the base and an exponent (>= 1): ");
+    if (scanf("%lf%d%*c", &base, &exponent) != 2) {
+        printf("Invalid input.\n");
+        return;
+    }
+    if (exponent < 1) {
+        printf("Exponent must be >= 1.\n");
+        return;
+    }
+
+    printf("%.2f to the power %d is %.2f\n", base, exponent, assignmentPower(base, exponent));
+}
+
+static void runWeek08Functions(void)
+{
+    int q = 0;
+
+    printf("Lab #8 functions - question (1-7): ");
+    scanf("%d%*c", &q);
+
+    switch (q)
+    {
+    case 1:  week08_q01(); break;
+    case 2:  week08_q02(); break;
+    case 3:  week08_q03(); break;
+    case 4:  week08_q04(); break;
+    case 5:  week08_q05(); break;
+    case 6:  week08_q06(); break;
+    case 7:  week08_q07(); break;
+    default: printf("No such question.\n");
+    }
+}
+
+void runWeek08(void)
+{
+    int choice = 0;
+
+    printf("Lab #8: 1) Assignment #1: Recursion  2) Functions exercises\nChoice: ");
+    if (scanf("%d%*c", &choice) != 1) {
+        printf("Invalid choice.\n");
+        return;
+    }
+
+    switch (choice)
+    {
+    case 1: runAssignment1(); break;
+    case 2: runWeek08Functions(); break;
+    default: printf("No such choice.\n");
+    }
+}
+
 /* (2) Write the code of each question inside its function,
        as you would write it inside main(), before return 0; */
 int week08_q01(void)
@@ -108,26 +173,6 @@ int week08_q07(void)
     printf("sum_d(5) = %d\n", sum_d(5));
     product_e();
     return 0;
-}
-
-void runWeek08(void)
-{
-    int q = 0;
-
-    printf("Lab #8 - question (1-7): ");
-    scanf("%d%*c", &q);             /* %*c reads and drops the Enter key */
-
-    switch (q)
-    {
-    case 1:  week08_q01(); break;
-    case 2:  week08_q02(); break;
-    case 3:  week08_q03(); break;
-    case 4:  week08_q04(); break;
-    case 5:  week08_q05(); break;
-    case 6:  week08_q06(); break;
-    case 7:  week08_q07(); break;
-    default: printf("No such question.\n");
-    }
 }
 
 /* (3) Function definitions (header + body) go here, at the end of the file. */

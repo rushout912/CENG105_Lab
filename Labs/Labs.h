@@ -7,5 +7,6 @@ void runWeek04(void);
 void runWeek07(void);
 void runWeek08(void);
 void runWeek09(void);
+void runWeek10(void);
 
 #endif

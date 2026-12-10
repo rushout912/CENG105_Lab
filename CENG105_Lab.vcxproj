@@ -145,6 +145,7 @@
     <ClCompile Include="Labs\Week04.c" />
     <ClCompile Include="Labs\Week08.c" />
     <ClCompile Include="Labs\Week09.c" />
+    <ClCompile Include="Labs\Week10.c" />
     <ClCompile Include="main.c" />
   </ItemGroup>
   <ItemGroup>
