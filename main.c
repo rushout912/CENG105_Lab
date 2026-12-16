@@ -14,6 +14,7 @@ int main(void)
     printf("8) Lab #8: Assignment #1: Recursion\n");
     printf("9) Lab #9: Assignment #2: The Sieve of Eratosthenes\n");
     printf("10) Lab #10: Assignment #3: Dice Simulation\n");
+    printf("11) Lab #11: Assignment #4: Compare two strings\n");
     printf("Week: ");
     scanf("%d%*c", &week);          /* %*c reads and drops the Enter key */
 
@@ -26,6 +27,7 @@ int main(void)
     case 8: runWeek08(); break;
     case 9: runWeek09(); break;
     case 10: runWeek10(); break;
+    case 11: runWeek11(); break;
     default: printf("No such week.\n");
     }
     return 0;

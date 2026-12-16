@@ -147,6 +147,7 @@
     <ClCompile Include="Labs\Week09.c" />
     <ClCompile Include="Labs\Week10.c" />
     <ClCompile Include="main.c" />
+    <ClCompile Include="Labs\Week11.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Labs\Labs.h" />
