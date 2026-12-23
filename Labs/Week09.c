@@ -1,43 +1,34 @@
+// Assignment I: Recursive Exponentiation
+
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 
-#define LIMIT 1000
-
-static void initializeCandidates(int candidates[])
+static long long power(int base, int exponent)
 {
-    for (int number = 0; number < LIMIT; number++) {
-        candidates[number] = 1;
+    if (exponent == 1) {
+        return base;
     }
-}
 
-static void markComposites(int candidates[])
-{
-    candidates[0] = 0;
-    candidates[1] = 0;
-
-    for (int prime = 2; prime * prime < LIMIT; prime++) {
-        if (candidates[prime]) {
-            for (int multiple = prime * prime; multiple < LIMIT; multiple += prime) {
-                candidates[multiple] = 0;
-            }
-        }
-    }
+    return base * power(base, exponent - 1);
 }
 
 void runWeek09(void)
 {
-    int isPrime[LIMIT];
+    int base = 0;
+    int exponent = 0;
 
-    initializeCandidates(isPrime);
-    markComposites(isPrime);
-    int count = 0;
-
-    printf("Prime numbers between 1 and 999:\n");
-    for (int number = 2; number < LIMIT; number++) {
-        if (isPrime[number]) {
-            printf("%d ", number);
-            count++;
-        }
+    printf("Enter an integer base: ");
+    if (scanf("%d", &base) != 1) {
+        printf("Invalid input.\n");
+        return;
     }
-    printf("\nTotal prime numbers between 1 and 999: %d\n", count);
+
+    printf("Enter an integer exponent (greater than or equal to 1): ");
+    if (scanf("%d", &exponent) != 1 || exponent < 1) {
+        printf("Exponent must be an integer greater than or equal to 1.\n");
+        return;
+    }
+
+    long long result = power(base, exponent);
+    printf("%d^%d = %lld\n", base, exponent, result);
 }

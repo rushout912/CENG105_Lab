@@ -1,61 +1,30 @@
-#define _CRT_SECURE_NO_WARNINGS     /* must be line 1: lets scanf compile */
-
-/* https://app.diagrams.net/ <-- YOU MAY USE THIS WEBSITE TO CREATE A FLOWCHART FOR YOUR PROGRAM */
-
+// Assignment III: Dice Simulation
 #include <stdio.h>
-
-#define SIZE 5
-#define MAX_LEN 50
-
-int compareStrings(const char s1[], const char s2[]) {
-	int i = 0;
-	while (s1[i] != '\0' && s1[i] == s2[i]) {
-		i++;
-	}
-	if (s1[i] > s2[i]) {
-		return 1;
-	}
-	else if (s1[i] < s2[i]) {
-		return -1;
-	}
-	else {
-		return 0;
-	}
-}
-
-void swapStrings(char arr[][MAX_LEN], int i, int j) {
-	char temp;
-	for (int k = 0; k < MAX_LEN; k++) {
-		temp = arr[i][k];
-		arr[i][k] = arr[j][k];
-		arr[j][k] = temp;
-	}
-}
-
-void sortStrings(char arr[][MAX_LEN], int n) {
-	for (int i = 0; i < n - 1; i++) {
-		for (int j = 0; j < n - i - 1; j++) {
-			if (compareStrings(arr[j], arr[j + 1]) > 0) {
-				swapStrings(arr, j, j + 1);
-			}
-		}
-	}
-}
+#include <stdlib.h>
+#include <time.h>
+#define ROLLS 36000
 
 void runWeek11(void) {
-	char words[SIZE][MAX_LEN];
-	printf("Enter %d words:\n", SIZE);
-	for (int i = 0; i < SIZE; i++) {
-		printf("Word %d: ", i + 1);
-		scanf("%49s", words[i]);
-	}
-	printf("\nOriginal words:\n");
-	for (int i = 0; i < SIZE; i++) {
-		printf("Word %d: %s\n", i + 1, words[i]);
-	}
-	sortStrings(words, SIZE);
-	printf("Sorted words:\n");
-	for (int i = 0; i < SIZE; i++) {
-		printf("Word %d: %s\n", i + 1, words[i]);
-	}
+    int tally[13] = { 0 };
+    const int ways[13] = { 0, 0, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 };
+
+    srand(time(NULL));
+    for (int i = 0; i < ROLLS; i++) {
+        int die1 = 1 + rand() % 6;
+        int die2 = 1 + rand() % 6;
+        int sum = die1 + die2;
+        tally[sum]++;
+    }
+    printf("%-6s %10s %12s %12s %13s\n",
+        "Sum", "Count", "Expected", "Actual %", "Expected %");
+    printf("---------------------------------------------------------\n");
+
+    for (int sum = 2; sum <= 12; sum++) {
+        int expected_count = (ROLLS / 36) * ways[sum];
+        double actual_pct = (double)tally[sum] / ROLLS * 100.0;
+        double expected_pct = (double)ways[sum] / 36.0 * 100.0;
+
+        printf("%-6d %10d %12d %11.2f%% %12.2f%%\n",
+            sum, tally[sum], expected_count, actual_pct, expected_pct);
+    }
 }

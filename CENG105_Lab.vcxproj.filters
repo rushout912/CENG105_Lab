@@ -33,13 +33,19 @@
     <ClCompile Include="Labs\Week08.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Labs\Week09.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Labs\Week10.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Labs\Week11.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Labs\Week12.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Labs\Week13.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Labs\Week09.c">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
