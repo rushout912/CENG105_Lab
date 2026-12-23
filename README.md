@@ -1,55 +1,68 @@
 # CENG105 - Algorithms and Programming #1
 
-This repository provides easy access to the starter code, examples, and solutions used during CENG105 lab sessions. Students can use the files during labs and return to them afterward for review.
+This repository provides easy access to the starter code, examples, lab solutions, and assignment implementations used during CENG105 lab sessions. Students can use the files during labs and return to them afterward for review.
 
 ## Repository layout
 
 ```text
-.
-├── CENG105_Lab.slnx             # Visual Studio solution (a .sln may be used instead)
+CENG105_Lab/
+├── .gitattributes
+├── .gitignore                   # Keeps Visual Studio build and cache output out of Git
+├── CENG105_Lab.slnx             # Visual Studio solution (a .sln may be used in VS 2022)
 ├── CENG105_Lab.vcxproj          # Visual Studio C/C++ project
 ├── CENG105_Lab.vcxproj.filters  # Solution Explorer folder layout
 ├── LICENSE
-├── main.c                       # Program entry point and lab menu
+├── README.md
+├── main.c                       # Program entry point and lab/assignment menu
 └── Labs/
-    ├── Labs.h                   # Function declarations shared by the lab files
-    ├── Week01.c
-    ├── Week02.c
-    ├── Week03.c
-    ├── Week04.c
-    ├── Week07.c
-    ├── Week08.c
-    └── ...                      # Other weekly lab files, when included
+    ├── Labs.h                   # Function declarations shared by main.c and the lab files
+    ├── Week02.c                 # Lab #2 placeholder (runWeek02)
+    ├── Week03.c                 # Lab #3 placeholder (runWeek03)
+    ├── Week04.c                 # Lab #4 solutions (runWeek04)
+    ├── Week07.c                 # Lab #5 / Week 7 solutions (runWeek07)
+    ├── Week08.c                 # Lab #6 / Week 8 functions and recursion (runWeek08)
+    ├── Week09.c                 # Assignment #1: Recursive exponentiation (runWeek09)
+    ├── Week10.c                 # Assignment #2: The Sieve of Eratosthenes (runWeek10)
+    ├── Week11.c                 # Assignment #3: Dice simulation (runWeek11)
+    ├── Week12.c                 # Assignment #4: String comparison and sorting (runWeek12)
+    └── Week13.c                 # Assignment #5: Custom string concatenation (runWeek13)
 ```
 
-The lab number used in the course and the week number in a worksheet or filename can differ. In particular, Lab #5 uses `Week07.c` and Lab #6 uses `Week08.c`.
+Building in Visual Studio generates local folders and user settings (`.vs/`, `x64/`, the inner `CENG105_Lab/` intermediate folder, and `CENG105_Lab.vcxproj.user`). These are ignored by `.gitignore` and do not hold source files.
+
+The course lab number, worksheet week number, and menu option can differ:
+
+- Lab #5 (Worksheet #5) is in `Labs/Week07.c` (menu option **7**).
+- Lab #6 (Worksheet #6) is in `Labs/Week08.c`. It is compiled in `CENG105_Lab.vcxproj` and declared in `Labs/Labs.h`, but it is not currently wired into the `main.c` menu.
+- Assignments #1-#5 are in `Labs/Week09.c` through `Labs/Week13.c` and run via menu options **8** through **12** in `main.c`.
 
 ## Get the repository
 
 ### Clone with Git
 
-Open a terminal and run these commands, replacing the URL and folder name with the ones for this repository:
+Open PowerShell and run:
 
-```bash
-git clone https://github.com/<owner>/<repository>.git
-cd <repository>
+```powershell
+git clone https://github.com/rushout912/CENG105_Lab.git
+cd CENG105_Lab
 ```
 
 ### Download a ZIP
 
 On the repository page, select **Code > Download ZIP**. Extract the ZIP file, then open the extracted folder.
 
-## Open, build, and run with Visual Studio 2022
+## Open, build, and run with Visual Studio
 
-Install Visual Studio 2022 with the **Desktop development with C++** workload.
+Install Visual Studio 2026 (or Visual Studio 2022) with the **Desktop development with C++** workload.
 
 ### Open the existing project
 
 1. Open Visual Studio and choose **File > Open > Project/Solution**.
-2. Select `CENG105_Lab.slnx` (or `CENG105_Lab.sln` if that is the solution file in the repository). If there is no solution file, open `CENG105_Lab.vcxproj`.
-3. In Solution Explorer, confirm that `main.c` and the lab source files under `Labs` are included in the project.
-4. Select **Build > Build Solution** or press **Ctrl+Shift+B**.
-5. Select **Debug > Start Without Debugging** or press **Ctrl+F5**. If the program displays a week menu, enter the worksheet week number for the lab you want to run. If prompted, enter the question number.
+2. Select `CENG105_Lab.slnx` (or `CENG105_Lab.vcxproj` if your Visual Studio 2022 installation does not open `.slnx` files).
+3. If Visual Studio 2022 reports that Platform Toolset `v145` is not installed (`MSB8020`), right-click the solution and choose **Retarget solution**, or change **Platform Toolset** to **Visual Studio 2022 (v143)** in project properties.
+4. In Solution Explorer, confirm that `main.c`, `Labs/Labs.h`, and `Labs/Week02.c` through `Labs/Week13.c` are included in the project.
+5. Select **Build > Build Solution** or press **Ctrl+Shift+B**.
+6. Select **Debug > Start Without Debugging** or press **Ctrl+F5**. Enter a menu number for the lab or assignment you want to run. For multi-question labs (`Week04.c`, `Week07.c`), also enter the question number when prompted.
 
 ### Create a project if needed
 
@@ -59,17 +72,20 @@ Install Visual Studio 2022 with the **Desktop development with C++** workload.
 4. Keep C source files' `.c` extensions. Visual Studio treats `.c` files as C; changing them to `.cpp` compiles them as C++. If a Console App template added its own `.cpp` entry point, exclude that generated file from the project so `main.c` is the only entry point.
 5. Build with **Build > Build Solution** (**Ctrl+Shift+B**), then run without the debugger using **Debug > Start Without Debugging** (**Ctrl+F5**).
 
-## Lab sessions
+## Lab sessions and assignments
 
-| Course lab | Source file | Topics |
-|---|---|---|
-| Lab #2 | `Labs/Week02.c` | Syntax, preprocessor, pointers, and binary. |
-| Lab #3 | `Labs/Week03.c` | Preprocessor directives; identifiers and reserved words; binary representation and two's complement; memory allocation and types; variable initialization and constants; formatted output (`printf` and `scanf`); character literals vs. variables; program structure and comments. |
-| Lab #4 (Worksheet #4, Week 4) | `Labs/Week04.c` | Formatted input and output (`printf` and `scanf`), arithmetic, `if` selection, and `while` loops. |
-| Lab #5 (Worksheet #5, Week 7) | `Labs/Week07.c` | Program control with `for`, `switch`, and `do...while`; `break` and `continue`; logical operators (`&&`, `||`, and `!`). |
-| Lab #6 (Worksheet #6, Week 8) | `Labs/Week08.c` | Functions and function calls; parameters and return values; `void`; function prototypes; scope and storage classes; the math library; recursion; and random-number functions (`rand` and `srand`). |
-
-The worksheets for Labs #4–#6 use week numbers 4, 7, and 8. If `main.c` presents the worksheet-style menu, choose **4** for Lab #4, **7** for Lab #5, and **8** for Lab #6.
+| Session / Assignment | Menu option | Source file | Entry function | Topics and notes |
+|---|---|---|---|---|
+| Lab #2 | `2` | `Labs/Week02.c` | `runWeek02` | Syntax, preprocessor, pointers, and binary (placeholder stub). |
+| Lab #3 | `3` | `Labs/Week03.c` | `runWeek03` | Preprocessor directives; identifiers and reserved words; binary representation and two's complement; memory allocation and types; variable initialization and constants; formatted output (`printf` and `scanf`); character literals vs. variables; program structure and comments (placeholder stub). |
+| Lab #4 (Worksheet #4, Week 4) | `4` | `Labs/Week04.c` | `runWeek04` | Formatted input and output (`printf` and `scanf`), arithmetic, `if`/`else` selection, and `while` loops (questions 1-12). |
+| Lab #5 (Worksheet #5, Week 7) | `7` | `Labs/Week07.c` | `runWeek07` | Program control with `for`, `switch`, and `do...while`; `break` and `continue`; logical operators (`&&`, `||`, `!`); `pow` (questions 1-9). |
+| Lab #6 (Worksheet #6, Week 8) | Not in menu | `Labs/Week08.c` | `runWeek08` | Functions and function calls; parameters and return values; `void`; function prototypes; scope and `static` storage; the math library; recursion (exercises 1-7 and recursive power). |
+| Assignment #1 (Week 9) | `8` | `Labs/Week09.c` | `runWeek09` | Recursive exponentiation (`power(base, exponent)` for integer base and exponent >= 1). |
+| Assignment #2 (Week 10) | `9` | `Labs/Week10.c` | `runWeek10` | The Sieve of Eratosthenes: arrays and finding/counting prime numbers between 1 and 999. |
+| Assignment #3 (Week 11) | `10` | `Labs/Week11.c` | `runWeek11` | Dice simulation: `rand`, `srand`, and `time` to simulate 36,000 two-dice rolls and compare actual vs. expected sum frequencies (2-12). |
+| Assignment #4 (Week 12) | `11` | `Labs/Week12.c` | `runWeek12` | String comparison and sorting: reading 5 words into a 2D `char` array, custom `compareStrings`, `swapStrings`, and bubble sort. |
+| Assignment #5 (Week 13) | `12` | `Labs/Week13.c` | `runWeek13` | Custom string concatenation: pointer-based `custom_str_cat` appending the second string onto the first in place and returning the first string. |
 
 ## License
 
