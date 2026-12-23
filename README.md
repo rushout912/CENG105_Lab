@@ -1,6 +1,6 @@
 # CENG105 - Algorithms and Programming #1
 
-This repository provides easy access to the starter code, examples, lab solutions, and assignment implementations used during CENG105 lab sessions. Students can use the files during labs and return to them afterward for review.
+This repository provides easy access to the starter code, examples, lab solutions, assignment implementations, and assignment flowcharts used during CENG105 lab sessions. Students can use the files during labs and return to them afterward for review.
 
 ## Repository layout
 
@@ -14,6 +14,14 @@ CENG105_Lab/
 ├── LICENSE
 ├── README.md
 ├── main.c                       # Program entry point and lab/assignment menu
+├── flowcharts/                  # Flowcharts for Assignments #1-#5
+│   ├── Assignment #1.jpg        # Assignment #1: runWeek09 and power
+│   ├── Assignment #2.jpg        # Assignment #2: runWeek10, initializeCandidates, markComposites
+│   ├── Assignment #3.jpg        # Assignment #3: runWeek11
+│   ├── Assignment #4.jpg        # Assignment #4: runWeek12 and compareStrings
+│   ├── Assignment #4 - Sort.jpg # Assignment #4: sortStrings
+│   ├── Assignment #4 - Swap.jpg # Assignment #4: swapStrings
+│   └── Assignment #5.jpg        # Assignment #5: runWeek13, custom_str_cat, stripNewline
 └── Labs/
     ├── Labs.h                   # Function declarations shared by main.c and the lab files
     ├── Week02.c                 # Lab #2 placeholder (runWeek02)
@@ -74,18 +82,18 @@ Install Visual Studio 2026 (or Visual Studio 2022) with the **Desktop developmen
 
 ## Lab sessions and assignments
 
-| Session / Assignment | Menu option | Source file | Entry function | Topics and notes |
-|---|---|---|---|---|
-| Lab #2 | `2` | `Labs/Week02.c` | `runWeek02` | Syntax, preprocessor, pointers, and binary (placeholder stub). |
-| Lab #3 | `3` | `Labs/Week03.c` | `runWeek03` | Preprocessor directives; identifiers and reserved words; binary representation and two's complement; memory allocation and types; variable initialization and constants; formatted output (`printf` and `scanf`); character literals vs. variables; program structure and comments (placeholder stub). |
-| Lab #4 (Worksheet #4, Week 4) | `4` | `Labs/Week04.c` | `runWeek04` | Formatted input and output (`printf` and `scanf`), arithmetic, `if`/`else` selection, and `while` loops (questions 1-12). |
-| Lab #5 (Worksheet #5, Week 7) | `7` | `Labs/Week07.c` | `runWeek07` | Program control with `for`, `switch`, and `do...while`; `break` and `continue`; logical operators (`&&`, `||`, `!`); `pow` (questions 1-9). |
-| Lab #6 (Worksheet #6, Week 8) | Not in menu | `Labs/Week08.c` | `runWeek08` | Functions and function calls; parameters and return values; `void`; function prototypes; scope and `static` storage; the math library; recursion (exercises 1-7 and recursive power). |
-| Assignment #1 (Week 9) | `8` | `Labs/Week09.c` | `runWeek09` | Recursive exponentiation (`power(base, exponent)` for integer base and exponent >= 1). |
-| Assignment #2 (Week 10) | `9` | `Labs/Week10.c` | `runWeek10` | The Sieve of Eratosthenes: arrays and finding/counting prime numbers between 1 and 999. |
-| Assignment #3 (Week 11) | `10` | `Labs/Week11.c` | `runWeek11` | Dice simulation: `rand`, `srand`, and `time` to simulate 36,000 two-dice rolls and compare actual vs. expected sum frequencies (2-12). |
-| Assignment #4 (Week 12) | `11` | `Labs/Week12.c` | `runWeek12` | String comparison and sorting: reading 5 words into a 2D `char` array, custom `compareStrings`, `swapStrings`, and bubble sort. |
-| Assignment #5 (Week 13) | `12` | `Labs/Week13.c` | `runWeek13` | Custom string concatenation: pointer-based `custom_str_cat` appending the second string onto the first in place and returning the first string. |
+| Session / Assignment | Menu option | Source file | Entry function | Flowchart | Topics and notes |
+|---|---|---|---|---|---|
+| Lab #2 | `2` | `Labs/Week02.c` | `runWeek02` | - | Syntax, preprocessor, pointers, and binary (placeholder stub). |
+| Lab #3 | `3` | `Labs/Week03.c` | `runWeek03` | - | Preprocessor directives; identifiers and reserved words; binary representation and two's complement; memory allocation and types; variable initialization and constants; formatted output (`printf` and `scanf`); character literals vs. variables; program structure and comments (placeholder stub). |
+| Lab #4 (Worksheet #4, Week 4) | `4` | `Labs/Week04.c` | `runWeek04` | - | Formatted input and output (`printf` and `scanf`), arithmetic, `if`/`else` selection, and `while` loops (questions 1-12). |
+| Lab #5 (Worksheet #5, Week 7) | `7` | `Labs/Week07.c` | `runWeek07` | - | Program control with `for`, `switch`, and `do...while`; `break` and `continue`; logical operators (`&&`, `||`, `!`); `pow` (questions 1-9). |
+| Lab #6 (Worksheet #6, Week 8) | Not in menu | `Labs/Week08.c` | `runWeek08` | - | Functions and function calls; parameters and return values; `void`; function prototypes; scope and `static` storage; the math library; recursion (exercises 1-7 and recursive power). |
+| Assignment #1 (Week 9) | `8` | `Labs/Week09.c` | `runWeek09` | [Assignment #1.jpg](flowcharts/Assignment%20%231.jpg) | Recursive exponentiation (`power(base, exponent)` for integer base and exponent >= 1). |
+| Assignment #2 (Week 10) | `9` | `Labs/Week10.c` | `runWeek10` | [Assignment #2.jpg](flowcharts/Assignment%20%232.jpg) | The Sieve of Eratosthenes: arrays and finding/counting prime numbers between 1 and 999. |
+| Assignment #3 (Week 11) | `10` | `Labs/Week11.c` | `runWeek11` | [Assignment #3.jpg](flowcharts/Assignment%20%233.jpg) | Dice simulation: `rand`, `srand`, and `time` to simulate 36,000 two-dice rolls and compare actual vs. expected sum frequencies (2-12). |
+| Assignment #4 (Week 12) | `11` | `Labs/Week12.c` | `runWeek12` | [Main & Compare](flowcharts/Assignment%20%234.jpg), [Sort](flowcharts/Assignment%20%234%20-%20Sort.jpg), [Swap](flowcharts/Assignment%20%234%20-%20Swap.jpg) | String comparison and sorting: reading 5 words into a 2D `char` array, custom `compareStrings`, `swapStrings`, and bubble sort. |
+| Assignment #5 (Week 13) | `12` | `Labs/Week13.c` | `runWeek13` | [Assignment #5.jpg](flowcharts/Assignment%20%235.jpg) | Custom string concatenation: pointer-based `custom_str_cat` appending the second string onto the first in place and returning the first string. |
 
 ## License
 
